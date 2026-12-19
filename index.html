@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanav | Personal Website, Studies & Hobbies</title>
+  <meta name="description" content="Personal website of Kanav showcasing studies, science, painting, flute, chess, coding, reading books, robotics, Japanese, sports, fitness, TV shows, and interactive mini-games." />
+  <meta name="keywords" content="Kanav, Kanav-38, 1KANAVGMD, personal website, portfolio, painting, flute, chess, coding, reading books, science, robotics, Japanese, crochet, embroidery" />
+  <meta name="author" content="Kanav" />
+  <script src="https://cloudflare.com"></script>
+  <style>
+    :root {
+      --bg-beige: #fcf8f3;
+      --card-white: #fffdf9;
+      --text-purple-dark: #3b2d54;
+      --text-purple-muted: #6e5d8a;
+      --pastel-lavender: #e9d8fd;
+      --pastel-purple: #9f7aea;
+      --pastel-pink: #fbb6ce;
+      --pastel-mint: #b2f5ea;
+      --pastel-orange: #fbd38d;
+      --accent-orange: #ed8936;
+      --accent-pink: #ed64a6;
+      --accent-mint: #38b2ac;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-beige);
+      background-image: radial-gradient(#e9d8fd 1.3px, transparent 1.3px), radial-gradient(#fbb6ce 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: var(--text-purple-dark);
+      line-height: 1.6;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    .container { max-width: 980px; margin: 0 auto; position: relative; }
+    .sparkle { position: fixed; pointer-events: none; font-size: 1.35rem; opacity: 0.75; animation: floatSparkle 4s ease-in-out infinite; z-index: 0; }
+    .s1 { top: 8%; left: 6%; color: var(--accent-pink); }
+    .s2 { top: 22%; right: 8%; animation-delay: 1.2s; color: var(--accent-orange); }
+    .s3 { top: 55%; left: 4%; animation-delay: 2.1s; color: var(--accent-mint); }
+    .s4 { top: 75%; right: 6%; animation-delay: 0.7s; color: var(--pastel-purple); }
+    @keyframes floatSparkle { 0%, 100% { transform: translateY(0) rotate(0deg) scale(1); } 50% { transform: translateY(-14px) rotate(15deg) scale(1.15); } }
+    @keyframes gentleBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .hero { text-align: center; padding: 40px 20px 30px; position: relative; z-index: 1; }
+    .hero h1 { font-size: 2.8rem; margin-bottom: 10px; }
+    .highlight { background: linear-gradient(120deg, var(--pastel-pink), var(--pastel-purple), var(--pastel-orange)); padding: 3px 18px; border-radius: 20px; color: #fff; text-shadow: 0 2px 4px rgba(159, 122, 234, 0.35); display: inline-block; animation: gentleBounce 3s ease-in-out infinite; }
+    .subtitle { font-size: 1.1rem; color: var(--text-purple-muted); margin-top: 8px; }
+    .card { background: var(--card-white); border-radius: 24px; padding: 26px; box-shadow: 0 10px 25px rgba(159, 122, 234, 0.12); border: 2px solid var(--pastel-lavender); position: relative; z-index: 1; }
+    .about-section { margin-bottom: 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; background: linear-gradient(135deg, #fffdf9, #f5f0ff, #fff5f7); }
+    .about-text { flex: 1; min-width: 260px; }
+    .about-section h2, .section-title { margin-bottom: 10px; color: var(--pastel-purple); }
+    .study-tags { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .study-badge { padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; transition: transform 0.2s; }
+    .study-badge:hover { transform: scale(1.06); }
+    .study-badge:nth-child(1) { background: var(--pastel-mint); color: #234e52; }
+    .study-badge:nth-child(2) { background: var(--pastel-lavender); color: #44337a; }
+    .study-badge:nth-child(3) { background: var(--pastel-orange); color: #7b341e; }
+    .study-badge:nth-child(4) { background: var(--pastel-pink); color: #702459; }
+    .kawaii-art { width: 110px; height: 110px; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; background: var(--bg-beige); border-radius: 50%; padding: 14px; border: 2.5px dashed var(--card-accent, var(--pastel-purple)); animation: gentleBounce 3.5s ease-in-out infinite; transition: transform 0.3s; }
+    .hobby-card:hover .kawaii-art { transform: scale(1.1) rotate(5deg); }
+    .kawaii-art svg { width: 100%; height: 100%; overflow: visible; }
+    .hobbies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 40px; }
+    .hobby-card { transition: transform 0.25s, box-shadow 0.25s; border-color: var(--card-accent, var(--pastel-lavender)); }
+    .hobby-card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(159, 122, 234, 0.22); }
+    .hobby-card h3 { font-size: 1.45rem; margin-bottom: 4px; text-align: center; }
+    .tag { font-size: 0.8rem; font-weight: 700; color: var(--text-purple-muted); margin-bottom: 18px; text-transform: uppercase; letter-spacing: 1px; text-align: center; }
+    .hobby-card ul { list-style: none; }
+    .hobby-card li { margin-bottom: 12px; font-size: 0.95rem; background: var(--item-bg, #faf5ff); padding: 11px 14px; border-radius: 14px; }
+    .shelf-grid, .sports-tv-grid, .interactive-grid, .music-section, .drawer-section { margin-bottom: 40px; }
+    .shelf-grid, .sports-tv-grid, .interactive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .shelf-card h3 { color: var(--pastel-purple); margin-bottom: 14px; font-size: 1.3rem; }
+    .genre-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .genre-pill { padding: 5px 12px; border-radius: 14px; font-size: 0.82rem; font-weight: 700; background: var(--pastel-lavender); color: #44337a; }
+    .genre-pill:nth-child(2) { background: var(--pastel-pink); color: #702459; }
+    .genre-pill:nth-child(3) { background: var(--pastel-mint); color: #234e52; }
+    .genre-pill:nth-child(4) { background: var(--pastel-orange); color: #7b341e; }
+    .book-list { list-style: none; }
+    .book-list li { background: #fff5f7; border-left: 4px solid var(--accent-pink); padding: 10px 14px; border-radius: 10px; margin-bottom: 10px; font-size: 0.95rem; }
+    .book-list li.mint-item { background: #f0fff4; border-left-color: var(--accent-mint); }
+    .book-list li.orange-item { background: #fffaf0; border-left-color: var(--accent-orange); }
+    .book-list li.purple-item { background: #faf5ff; border-left-color: var(--pastel-purple); }
+    .fav-star { display: inline-block; background: var(--pastel-orange); color: #7b341e; font-size: 0.75rem; font-weight: 800; padding: 2px 8px; border-radius: 10px; margin-left: 6px; vertical-align: middle; }
+    .tv-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .tv-badge { padding: 8px 14px; border-radius: 16px; font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.2s; }
+    .tv-badge:hover { transform: scale(1.05); }
+    .tv-badge:nth-child(1) { background: #bee3f8; color: #2a4365; }
+    .tv-badge:nth-child(2) { background: var(--pastel-pink); color: #702459; }
+    .tv-badge:nth-child(3) { background: var(--pastel-orange); color: #7b341e; }
+    .tv-badge:nth-child(4) { background: var(--pastel-mint); color: #234e52; }
+    .tv-badge:nth-child(5) { background: var(--pastel-lavender); color: #44337a; }
+    .vocab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .vocab-box { background: #e6fffa; border: 1.5px solid var(--pastel-mint); border-radius: 14px; padding: 12px; text-align: center; }
+    .jp-word { font-size: 1.3rem; font-weight: 800; color: #234e52; display: block; }
+    .jp-romaji { font-size: 0.8rem; font-weight: 700; color: var(--accent-mint); display: block; }
+    .jp-meaning { font-size: 0.85rem; color: var(--text-purple-muted); }
+    .chess-wrap { display: flex; flex-direction: column; align-items: center; }
+    .chess-status { font-size: 0.9rem; font-weight: 700; color: var(--pastel-purple); margin-bottom: 10px; background: #faf5ff; padding: 6px 14px; border-radius: 14px; text-align: center; }
+    .chess-board { display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; max-width: 310px; aspect-ratio: 1 / 1; border: 3px solid var(--pastel-purple); border-radius: 12px; overflow: hidden; box-shadow: 0 6px 16px rgba(159, 122, 234, 0.2); }
+    .sq { display: flex; align-items: center; justify-content: center; font-size: 1.45rem; cursor: pointer; user-select: none; transition: background 0.15s; }
+    .sq.light { background-color: #fffdf9; }
+    .sq.dark { background-color: #d6bcfa; }
+    .sq.selected { background-color: #fbd38d !important; }
+    .sq.hint { box-shadow: inset 0 0 0 3px #ed64a6; }
+    .mini-controls { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    .mini-btn { border: none; background: linear-gradient(135deg, #9f7aea, #f687b3); color: #fff; font-weight: 700; padding: 8px 16px; border-radius: 18px; cursor: pointer; font-size: 0.85rem; transition: transform 0.2s; }
+    .mini-btn:hover { transform: scale(1.05); }
+    .mini-btn.alt { background: linear-gradient(135deg, #38b2ac, #68d391); }
+    .canvas-wrap { display: flex; flex-direction: column; align-items: center; }
+    #paintCanvas { width: 100%; max-width: 340px; height: 260px; background: #ffffff; border: 3px dashed var(--pastel-pink); border-radius: 16px; cursor: crosshair; touch-action: none; }
+    .palette-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 12px 0 8px; }
+```html
+    <section class="interactive-grid">
+      <div class="card shelf-card" style="border-color: var(--pastel-purple);">
+        <h3>♟️ Mini Chess vs. AI</h3>
+        <div class="chess-wrap">
+          <div id="chessStatus" class="chess-status">Your turn (White) — Click a piece!</div>
+          <div id="chessBoard" class="chess-board"></div>
+          <div class="mini-controls">
+            <button class="mini-btn" onclick="resetChess()">🔄 New Game</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shelf-card" style="border-color: var(--pastel-pink);">
+        <h3>🎨 Mini Drawing Canvas</h3>
+        <div class="canvas-wrap">
+          <canvas id="paintCanvas" width="340" height="260"></canvas>
+          <div class="palette-row" id="paletteRow"></div>
+          <div class="brush-row">
+            <label for="brushSize">🖌️ Brush Size:</label>
+            <input type="range" id="brushSize" min="2" max="20" value="5" />
+          </div>
+          <div class="mini-controls">
+            <button class="mini-btn" onclick="clearCanvas()">🧹 Clear</button>
+            <button class="mini-btn alt" onclick="downloadCanvas()">💾 Save Art</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shelf-grid">
+      <div class="card shelf-card">
+        <h3>📚 My Reading Shelf</h3>
+        <div class="genre-pills">
+          <span class="genre-pill">📜 Biographies</span>
+          <span class="genre-pill">🪄 Fantasy</span>
+          <span class="genre-pill">🧠 Philosophy</span>
+          <span class="genre-pill">💰 Finance</span>
+        </div>
+        <ul class="book-list">
+          <li><strong>⚡ My Inventions:</strong> The Autobiography of Nikola Tesla</li>
+          <li><strong>🪑 The Wishing-Chair Stories:</strong> Enid Blyton</li>
+          <li><strong>🛕 Purushottam Shree Jagannath:</strong> Spiritual & Cultural Classic</li>
+        </ul>
+      </div>
+
+      <div class="card shelf-card">
+        <h3>🇯🇵 Japanese Word Corner</h3>
+        <div class="vocab-grid">
+          <div class="vocab-box"><span class="jp-word">こんにちは</span><span class="jp-romaji">Konnichiwa</span><span class="jp-meaning">Hello</span></div>
+          <div class="vocab-box"><span class="jp-word">ありがとう</span><span class="jp-romaji">Arigatou</span><span class="jp-meaning">Thank you</span></div>
+          <div class="vocab-box"><span class="jp-word">科学</span><span class="jp-romaji">Kagaku</span><span class="jp-meaning">Science</span></div>
+          <div class="vocab-box"><span class="jp-word">本</span><span class="jp-romaji">Hon</span><span class="jp-meaning">Book</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="music-section">
+      <div class="card music-card">
+        <h2>🎶 My Favorite Songs & Melodies</h2>
+        <p class="music-sub">Tracks I love listening to while relaxing, studying, or practicing music:</p>
+        <div class="song-grid">
+          <div class="song-box">
+            <span class="song-icon">🎵</span>
+            <div class="song-title">Bairan</div>
+            <p class="song-desc">Soulful & melodic favorite</p>
+            <a href="https://www.youtube.com/results?search_query=Bairan+song" target="_blank" class="yt-btn">▶️ Listen on YouTube</a>
+          </div>
+          <div class="song-box">
+            <span class="song-icon">🪷</span>
+            <div class="song-title">Parvati</div>
+            <p class="song-desc">Peaceful & inspiring vibes</p>
+            <a href="https://www.youtube.com/results?search_query=Parvati+song" target="_blank" class="yt-btn">▶️ Listen on YouTube</a>
+          </div>
+          <div class="song-box">
+            <span class="song-icon">🪈</span>
+            <div class="song-title">Raag Bhairavi</div>
+            <p class="song-desc">Classical raga & flute melody</p>
+            <a href="https://www.youtube.com/results?search_query=Raag+Bhairavi+flute" target="_blank" class="yt-btn">▶️ Listen on YouTube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="drawer-section">
+      <details>
+        <summary></summary>
+        <div class="drawer-content">
+          <h3>🧶 Future Crafts Wishlist</h3>
+          <p>Skills I haven't started yet, but really want to learn soon:</p>
+          <div class="wishlist-items">
+            <span class="badge pink">🪝 Crochet</span>
+            <span class="badge orange">🪡 Embroidery</span>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="card contact-card">
+      <h2>💌 Let's Connect!</h2>
+      <p>Check out my code repositories on GitHub or challenge me to a match on Chess.com:</p>
+      <div class="social-links">
+        <a href="https://github.com/Kanav-38" target="_blank" class="social-btn btn-purple">🐙 GitHub: Kanav-38</a>
+        <a href="https://www.chess.com/member/1KANAVGMD" target="_blank" class="social-btn btn-orange">♟️ Chess.com: 1KANAVGMD</a>
+      </div>
+    </section>
+
+    <footer><p>Made with 💜 & 🎨 by Kanav</p></footer>
+  </div>
+
+  <script>
+    // --- MINI CHESS VS AI ---
+    const game = new Chess();
+    let selectedSq = null;
+    const pieceUnicode = {
+      p: '♟', r: '♜', n: '♞', b: '♝', q: '♛', k: '♚',
+      P: '♙', R: '♖', N: '♘', B: '♗', Q: '♕', K: '♔'
+    };
+
+    function renderBoard() {
+      const boardEl = document.getElementById('chessBoard');
+      boardEl.innerHTML = '';
+      const board = game.board();
+      const legalTargets = selectedSq
+        ? game.moves({ square: selectedSq, verbose: true }).map(m => m.to)
+        : [];
+
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const sqName = String.fromCharCode(97 + c) + (8 - r);
+          const sqDiv = document.createElement('div');
+          sqDiv.className = 'sq ' + ((r + c) % 2 === 0 ? 'light' : 'dark');
+          if (selectedSq === sqName) sqDiv.classList.add('selected');
+          if (legalTargets.includes(sqName)) sqDiv.classList.add('hint');
+
+          const piece = board[r][c];
+          if (piece) {
+            const key = piece.color === 'w' ? piece.type.toUpperCase() : piece.type;
+            sqDiv.textContent = pieceUnicode[key];
+            sqDiv.style.color = piece.color === 'w' ? '#3b2d54' : '#6b46c1';
+          }
+          sqDiv.onclick = () => onSquareClick(sqName);
+          boardEl.appendChild(sqDiv);
+        }
+      }
+      updateChessStatus();
+    }
+
+    function onSquareClick(sq) {
+      if (game.game_over() || game.turn() !== 'w') return;
+
+      if (selectedSq) {
+        const move = game.move({ from: selectedSq, to: sq, promotion: 'q' });
+        selectedSq = null;
+        renderBoard();
+        if (move && !game.game_over()) {
+          setTimeout(makeAIMove, 350);
+        }
+        return;
+      }
+
+      const piece = game.get(sq);
+      if (piece && piece.color === 'w') {
+        selectedSq = sq;
+        renderBoard();
+      }
+    }
+
+    function makeAIMove() {
+      const moves = game.moves({ verbose: true });
+      if (moves.length === 0) return;
+      const values = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+      moves.sort((a, b) => (values[b.captured] || 0) - (values[a.captured] || 0));
+      const topPool = moves.filter(m => (values[m.captured] || 0) === (values[moves[0].captured] || 0));
+      const chosen = topPool[Math.floor(Math.random() * topPool.length)];
+      game.move(chosen);
+      renderBoard();
+    }
+
+    function updateChessStatus() {
+      const statusEl = document.getElementById('chessStatus');
+      if (game.in_checkmate()) {
+        statusEl.textContent = game.turn() === 'w' ? 'Checkmate! AI wins 🤖' : 'Checkmate! You win 🎉';
+      } else if (game.in_draw()) {
+        statusEl.textContent = 'Game drawn! 🤝';
+      } else if (game.turn() === 'w') {
+        statusEl.textContent = game.in_check() ? 'Check! Your turn (White)' : 'Your turn (White)';
+      } else {
+        statusEl.textContent = 'AI is thinking... 🤖';
+      }
+    }
+
+    function resetChess() {
+      game.reset();
+      selectedSq = null;
+      renderBoard();
+    }
+    renderBoard();
+
+    // --- MINI DRAWING CANVAS ---
+    const canvas = document.getElementById('paintCanvas');
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const colors = ['#3b2d54', '#ed64a6', '#9f7aea', '#38b2ac', '#ed8936', '#f6ad55', '#fbb6ce', '#b2f5ea', '#e9d8fd', '#ffffff'];
+    let currentColor = colors[0];
+    let painting = false;
+
+    const paletteRow = document.getElementById('paletteRow');
+    colors.forEach((col, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'swatch' + (i === 0 ? ' active' : '');
+      btn.style.backgroundColor = col;
+      btn.title = col === '#ffffff' ? 'Eraser' : col;
+      btn.onclick = () => {
+        currentColor = col;
+        document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+      };
+      paletteRow.appendChild(btn);
+    });
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function startDraw(e) {
+      painting = true;
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function draw(e) {
+      if (!painting) return;
+      if (e.cancelable) e.preventDefault();
+      const pos = getPos(e);
+      ctx.lineWidth = document.getElementById('brushSize').value;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = currentColor;
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
